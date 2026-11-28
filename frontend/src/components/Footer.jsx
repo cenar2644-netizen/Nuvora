@@ -21,13 +21,13 @@ const Footer = () => {
         <div>
             <p className='text-xl font-medium mb-5'>GET IN TOUCH</p>
             <ul className='flex flex-col gap-1 text-gray-600'>
-                <li>+1-212-556-7890</li>
+                <li>+1-212-546-7890</li>
                 <li>info@company.com</li>
             </ul>
         </div>
         <div>
             <hr />
-            <p className='py-5 text-sm text-center'>Copyright 2024@ forever.com - All rights reserved.</p>
+            <p className='py-5 text-sm text-center'>Copyright 2024@ nuvora.com - All rights reserved.</p>
         </div>
       </div>
     </div>
