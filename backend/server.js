@@ -11,20 +11,40 @@ import productRouter from './routes/productRoute.js';
 import cartRouter from './routes/cartRoute.js';
 import orderRouter from './routes/orderRoute.js';
 
+
+const allowedOrigins = [
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'https://nuvora-indol.vercel.app',
+    'https://nuvora-1kvx.vercel.app'
+];
+
+const corsOptions = {
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            console.log('Blocked by CORS:', origin);
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'token'],
+    credentials: true
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
+
+
 const app = express();
-const port = process.env.PORT || 4000;
+// const port = process.env.PORT || 4000;
 
 // Middlewares
-app.use(express.json());
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
-app.use(cors({
-    origin: [
-        'http://localhost:5173',
-        'http://localhost:5174',
-        process.env.FRONTEND_URL,
-        process.env.ADMIN_URL
-    ].filter(Boolean)
-}));
+app.use(express.json());
 
 // API endpoints
 app.use('/api/user', userRouter);
