@@ -40,7 +40,7 @@ const Add = ({token}) => {
     console.log(pair[0], pair[1]);
       }
       
-      const url = 'http://localhost:4000/api/product/add';
+      const url = 'https://nuvora-thx7.onrender.com/api/product/add';
 
 const response = await axios.post(url, formData, {
     headers: {
